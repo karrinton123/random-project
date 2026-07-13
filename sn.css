@@ -1,1 +1,179 @@
-import
+:root{
+  --bg: #1c1f26;
+  --panel: #262b35;
+  --line: #3a4150;
+  --ink: #e8e6df;
+  --muted: #9aa1ad;
+  --accent: #6fcf97;
+  --accent-dim: #3f8f63;
+  --danger: #e0665a;
+  --cell: 22px;
+}
+*{ box-sizing: border-box; }
+html,body{
+  height:100%;
+  margin:0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.stage{
+  position:relative;
+  width: min(94vw, 560px);
+  padding: 20px;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom: 10px;
+}
+h1{
+  margin:0;
+  font-size: 1.6rem;
+  letter-spacing: 0.5px;
+}
+.sub{
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+.hud{
+  display:flex;
+  justify-content:space-between;
+  font-size: 1rem;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.hud span b{ color: var(--accent); }
+.hint{
+  text-align:center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+}
+canvas{
+  display:block;
+  width:100%;
+  aspect-ratio: 1 / 1;
+  background:
+    repeating-linear-gradient(45deg, #232833 0 2px, transparent 2px 100%);
+  background-color: #202430;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+}
+.overlay{
+  position:absolute;
+  inset: 20px;
+  background: rgba(28,31,38,0.92);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding: 24px;
+  backdrop-filter: blur(2px);
+}
+.overlay.show{ display:flex; }
+.overlay h2{
+  margin: 0 0 6px 0;
+  font-size: 1.8rem;
+}
+.overlay .score-line{
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.overlay .score-line b{ color: var(--ink); }
+.diff-label{
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-style: italic;
+  margin: 4px 0 10px 0;
+}
+.row{
+  display:flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content:center;
+}
+button{
+  font-family: inherit;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  padding: 9px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: border-color .15s ease, color .15s ease, transform .1s ease;
+}
+button:hover{
+  border-color: var(--accent-dim);
+  color: var(--accent);
+}
+button:active{ transform: scale(0.97); }
+button.primary{
+  border-color: var(--accent);
+  color: var(--accent);
+}
+button.selected{
+  background: var(--accent-dim);
+  color: #0e1210;
+  border-color: var(--accent-dim);
+}
+button.danger:hover{
+  border-color: var(--danger);
+  color: var(--danger);
+}
+footer{
+  margin-top: 10px;
+  text-align:center;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-style: italic;
+}
+.visually-hidden{ position:absolute; left:-9999px; }
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; }
+}
+
+/* On-screen D-pad for touch devices */
+.dpad{
+  display: grid;
+  grid-template-columns: 56px 56px 56px;
+  grid-template-rows: 56px 56px 56px;
+  gap: 6px;
+  justify-content: center;
+  margin: 18px auto 0 auto;
+  width: max-content;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+.dpad button{
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  font-size: 1.3rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  line-height: 1;
+}
+.dpad .up{ grid-column: 2; grid-row: 1; }
+.dpad .left{ grid-column: 1; grid-row: 2; }
+.dpad .pause-btn{ grid-column: 2; grid-row: 2; font-size: 1rem; }
+.dpad .right{ grid-column: 3; grid-row: 2; }
+.dpad .down{ grid-column: 2; grid-row: 3; }
+
+/* Only show the dpad on coarse-pointer (touch) devices by default,
+   but always show on small screens too since that's most likely mobile */
+.dpad{ display: none; }
+@media (pointer: coarse), (max-width: 600px){
+  .dpad{ display: grid; }
+}

@@ -1,51 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>snake game</title>
-    <link rel="stylesheet" href="sn.css">
-    <script src="js.js"></script>
+<meta charset="UTF-8">
+<title>ngala tech — snake</title>
+<link rel="stylesheet" href="sn.css">
 </head>
 <body>
-    <div class="wrapper">
-        <div class="game-details">
-            <span class="brand"> ngala tech</span>
-            <div>
-                <span class="score">score: 0</span>
-                <span class="high score" style="margin-left: 15px;">High score: 0</span>
-            </div>
-        </div>
-        <div class="play-boared"></div>
-        <div class="pause-hint">press space to pause</div>
+
+<div class="stage">
+  <header>
+    <h1>ngala tech</h1>
+    <span class="sub">premium gaming experience</span>
+  </header>
+
+  <div class="hud">
+    <span>score: <b id="score">0</b></span>
+    <span>high score: <b id="highScore">0</b></span>
+  </div>
+  <div class="hint" id="hint">press space to pause</div>
+
+  <div style="position:relative;">
+    <canvas id="board" width="440" height="440"></canvas>
+
+    <!-- Difficulty select (shown before first game) -->
+    <div class="overlay show" id="diffOverlay">
+      <h2>select difficulty</h2>
+      <div class="diff-label">choose your challenge level</div>
+      <div class="row">
+        <button data-speed="easy" class="diffBtn">easy</button>
+        <button data-speed="medium" class="diffBtn selected">medium</button>
+        <button data-speed="hard" class="diffBtn">hard</button>
+      </div>
+      <div class="row" style="margin-top:18px;">
+        <button class="primary" id="startBtn">start game</button>
+      </div>
     </div>
-    <!--game over model-->
-    <div class="game-over-model" id="gameovermodel">
-        <div class="game-over-content">
-            <h2>Game over!</h2>
-            <p>Your score: <span id="final score">0</span></p>
-            <button onclick="restart game()">play again</button>
-        </div>
+
+    <!-- Game over -->
+    <div class="overlay" id="gameOverOverlay">
+      <h2>game over!</h2>
+      <div class="score-line">your score: <b id="finalScore">0</b></div>
+      <div class="row">
+        <button class="primary" id="playAgainBtn">play again</button>
+      </div>
+      <div class="diff-label" style="margin-top:14px;">select difficulty</div>
+      <div class="row">
+        <button data-speed="easy" class="diffBtn2">easy</button>
+        <button data-speed="medium" class="diffBtn2 selected">medium</button>
+        <button data-speed="hard" class="diffBtn2">hard</button>
+      </div>
     </div>
-    <!--difficult selection model-->
-    <div class="difficult-model" id="--difficultmodel">
-        <div class="dificult-content">
-            <div class="brand-title"> ngala tech</div>
-            <div class="brand-tagline">premium gamming experience</div>
-            <h2>select difficulty</h2>
-            <p class="subtitle">chose your chalenge level</p>
-            <button class="easy" onclick="start game('easy')">Easy</button>
-                   <button class="medium" onclick="start game('medium')">medium</button>
-                               <button class="hard" onclick="start game('hard')">hard</button>                       
-        </div>
+
+    <!-- Paused -->
+    <div class="overlay" id="pausedOverlay">
+      <h2>paused</h2>
+      <div class="row">
+        <button class="primary" id="resumeBtn">resume</button>
+        <button class="danger" id="quitBtn">quit</button>
+      </div>
     </div>
-    <!--pause model-->
-    <div class="pause-model" id="pausemodel">
-        <div class="pause-content">
-            <h2>paused</h2>
-            <button onclick="resume game()">resume</button>
-            <button onclick="quit()">quit</button>
-        </div>
-    </div>
+  </div>
+
+  <div class="dpad" id="dpad">
+    <button class="up" aria-label="move up" data-dir="up">&#8593;</button>
+    <button class="left" aria-label="move left" data-dir="left">&#8592;</button>
+    <button class="pause-btn" aria-label="pause" id="dpadPause">&#10073;&#10073;</button>
+    <button class="right" aria-label="move right" data-dir="right">&#8594;</button>
+    <button class="down" aria-label="move down" data-dir="down">&#8595;</button>
+  </div>
+
+  <footer>use arrow keys, WASD, or the on-screen pad — space or center button to pause</footer>
+</div>
+
+<script src="js.js"></script>
 </body>
 </html>
