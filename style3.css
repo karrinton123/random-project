@@ -1,0 +1,176 @@
+:root {
+  --body-bg: #1c1a17;
+  --case-bg: #2b2723;
+  --case-edge: #3a342e;
+  --lcd-bg: #a8b89a;
+  --lcd-bg-dark: #97a889;
+  --lcd-text: #26311f;
+  --btn-num: #3f3a34;
+  --btn-num-hi: #4b453e;
+  --btn-op: #c8632f;
+  --btn-op-hi: #d97440;
+  --btn-fn: #5a5349;
+  --btn-fn-hi: #665e52;
+  --btn-sci: #46524a;
+  --btn-sci-hi: #526056;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--body-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  padding: 14px;
+  user-select: none;
+}
+
+.calculator {
+  width: 100%;
+  max-width: 420px;
+  background: var(--case-bg);
+  border-radius: 22px;
+  padding: 18px 14px 20px;
+  box-shadow:
+    0 1px 0 var(--case-edge) inset,
+    0 20px 40px rgba(0,0,0,0.45),
+    0 2px 6px rgba(0,0,0,0.3);
+}
+
+.brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 4px 10px;
+  color: #8a8177;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.brand span:last-child { color: #6b6259; font-size: 10px; }
+
+.screen {
+  position: relative;
+  background: linear-gradient(180deg, var(--lcd-bg), var(--lcd-bg-dark));
+  border-radius: 10px;
+  padding: 16px 16px 14px;
+  margin-bottom: 12px;
+  box-shadow: inset 0 3px 8px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+
+.reset-btn {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  line-height: 22px;
+  border-radius: 50%;
+  background: rgba(38, 49, 31, 0.15);
+  color: var(--lcd-text);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: none;
+  border: none;
+  cursor: pointer;
+}
+.reset-btn:hover { background: rgba(38, 49, 31, 0.28); }
+.reset-btn:active { transform: translateY(1px); }
+
+.mode-badge {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--lcd-text);
+  opacity: 0.7;
+  letter-spacing: 0.05em;
+}
+
+.expression {
+  min-height: 16px;
+  text-align: right;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  color: var(--lcd-text);
+  opacity: 0.65;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow-x: auto;
+  margin-top: 8px;
+  scrollbar-width: none;
+}
+.expression::-webkit-scrollbar { display: none; }
+
+.result {
+  text-align: right;
+  font-family: "Courier New", monospace;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--lcd-text);
+  letter-spacing: 0.01em;
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow-x: auto;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.15);
+  scrollbar-width: none;
+}
+.result::-webkit-scrollbar { display: none; }
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 0;
+  cursor: pointer;
+  color: #f1ede6;
+  background: var(--btn-num);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);
+  transition: transform 0.05s ease, background 0.15s ease;
+  font-family: inherit;
+  touch-action: manipulation;
+}
+
+button:active { transform: translateY(2px); box-shadow: 0 0px 0 rgba(0,0,0,0.3); }
+button:hover { background: var(--btn-num-hi); }
+
+.fn { background: var(--btn-fn); }
+.fn:hover { background: var(--btn-fn-hi); }
+
+.sci { background: var(--btn-sci); font-size: 13px; }
+.sci:hover { background: var(--btn-sci-hi); }
+
+.op { background: var(--btn-op); }
+.op:hover { background: var(--btn-op-hi); }
+
+.op.active { background: #e8f0e0; color: var(--btn-op); }
+.sci.active { background: #e8f0e0; color: var(--btn-sci); }
+
+.span2 { grid-column: span 2; }
+
+@media (max-width: 380px) {
+  .result { font-size: 28px; }
+  button { font-size: 13px; padding: 11px 0; }
+  .sci { font-size: 11px; }
+}

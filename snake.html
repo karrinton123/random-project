@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>snake game</title>
+    <link rel="stylesheet" href="sn.css">
+    <script src="js.js"></script>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="game-details">
+            <span class="brand"> ngala tech</span>
+            <div>
+                <span class="score">score: 0</span>
+                <span class="high score" style="margin-left: 15px;">High score: 0</span>
+            </div>
+        </div>
+        <div class="play-boared"></div>
+        <div class="pause-hint">press space to pause</div>
+    </div>
+    <!--game over model-->
+    <div class="game-over-model" id="gameovermodel">
+        <div class="game-over-content">
+            <h2>Game over!</h2>
+            <p>Your score: <span id="final score">0</span></p>
+            <button onclick="restart game()">play again</button>
+        </div>
+    </div>
+    <!--difficult selection model-->
+    <div class="difficult-model" id="--difficultmodel">
+        <div class="dificult-content">
+            <div class="brand-title"> ngala tech</div>
+            <div class="brand-tagline">premium gamming experience</div>
+            <h2>select difficulty</h2>
+            <p class="subtitle">chose your chalenge level</p>
+            <button class="easy" onclick="start game('easy')">Easy</button>
+                   <button class="medium" onclick="start game('medium')">medium</button>
+                               <button class="hard" onclick="start game('hard')">hard</button>                       
+        </div>
+    </div>
+    <!--pause model-->
+    <div class="pause-model" id="pausemodel">
+        <div class="pause-content">
+            <h2>paused</h2>
+            <button onclick="resume game()">resume</button>
+            <button onclick="quit()">quit</button>
+        </div>
+    </div>
+</body>
+</html>

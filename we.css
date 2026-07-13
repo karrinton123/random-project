@@ -1,0 +1,126 @@
+/* {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: center;
+} */
+.navbar{
+    background-color: red;
+    display: flex;
+    gap: 20px;
+    padding: 8px;
+}
+ .navbar a{
+    background: red;
+    display: block;
+    text-decoration: none;
+    color: black;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+
+}
+.navbar a :active{
+    background-color: white;
+    color: #000;
+}
+.navbar a :hover:not(:active){
+    background-color: #e74c3c;
+}
+.hero{
+    background-color: green;
+    padding: 100;
+    text-align: center;
+    padding-top: 35px;
+    padding-bottom: 35px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.hero h1{
+    color: #fff;
+}
+.hero p{
+    color: #fff;
+}
+.hero button{
+    background-color: #000;
+    color: #fff;
+}
+.quote{
+    background-color: rgb(236, 229, 229);
+    padding-top: 20px;
+    position: relative;
+}
+.text-box{
+    width: 200px;
+    height: 400px;
+    border: 8px solid #c00808;
+    border-radius: 8px;
+    padding: 16px 20px;
+    background-color: #f5f5f5;
+}
+.split{
+    display: flex;
+align-items: center;
+gap: 4rem;
+
+}
+.split .text-box{
+    width: 30%;
+    height: 100px;
+    width: 100px;
+}
+.split .quote{
+    width: 70%;
+}
+
+.quote2{
+    background-color: rgb(146, 80, 80);
+    padding-top: 20px;
+    position: relative;
+}
+.text-box2{
+    width: 200px;
+    height: 400px;
+    border: 8px solid #c00808;
+    border-radius: 8px;
+    padding: 16px 20px;
+    background-color: #f5f5f5;
+}
+.split{
+    display: flex;
+align-items: center;
+gap: 4rem;
+
+}
+.split .text-box2{
+    width: 30%;
+    height: 100px;
+    width: 100px;
+}
+.split .quote2{
+    width: 70%;
+}
+.just{
+    background-color: gray;
+    text-align: center;
+    padding: 40px;
+    margin: 0;
+    color: #fff;
+}
+footer{
+background: #2c384b;
+color: #fff;
+align-items: center;
+margin-top: 30px;
+padding: 20px;
+display: flex;
+justify-content: space-between;
+flex-wrap: wrap;
+}
+footer i{
+    margin-right: 8px;
+}
+
+
+

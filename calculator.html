@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Scientific Calculator</title>
+<link rel="stylesheet" href="style3.css">
+</head>
+<body>
+
+<div class="calculator">
+  <div class="brand"><span>Model CL-02</span><span>Scientific</span></div>
+
+  <div class="screen">
+    <button class="reset-btn" id="resetBtn" aria-label="Restart calculation">✕</button>
+    <div class="mode-badge" id="modeBadge">DEG</div>
+    <div class="expression" id="expression">&nbsp;</div>
+    <div class="result" id="result">0</div>
+  </div>
+
+  <div class="pad">
+    <button class="sci" data-action="mode">DEG</button>
+    <button class="sci" data-action="inv">INV</button>
+    <button class="sci" data-fn="sin">sin</button>
+    <button class="sci" data-fn="cos">cos</button>
+    <button class="sci" data-fn="tan">tan</button>
+
+    <button class="sci" data-insert="(">(</button>
+    <button class="sci" data-insert=")">)</button>
+    <button class="sci" data-fn="ln">ln</button>
+    <button class="sci" data-fn="log">log</button>
+    <button class="sci" data-action="fact">n!</button>
+
+    <button class="fn" data-action="clear">C</button>
+    <button class="fn" data-action="negate">+/-</button>
+    <button class="fn" data-action="percent">%</button>
+    <button class="sci" data-insert="^">x^y</button>
+    <button class="op" data-op="/">÷</button>
+
+    <button data-num="7">7</button>
+    <button data-num="8">8</button>
+    <button data-num="9">9</button>
+    <button class="sci" data-fn="sqrt">√</button>
+    <button class="op" data-op="*">×</button>
+
+    <button data-num="4">4</button>
+    <button data-num="5">5</button>
+    <button data-num="6">6</button>
+    <button class="sci" data-action="square">x²</button>
+    <button class="op" data-op="-">−</button>
+
+    <button data-num="1">1</button>
+    <button data-num="2">2</button>
+    <button data-num="3">3</button>
+    <button class="sci" data-action="pi">π</button>
+    <button class="op" data-op="+">+</button>
+
+    <button class="span2" data-num="0">0</button>
+    <button data-action="decimal">.</button>
+    <button class="sci" data-action="e">e</button>
+    <button class="op" data-action="equals">=</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
